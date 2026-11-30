@@ -1,12 +1,35 @@
-# Grafana K6 Performance Testing
+# Grafana K6 Performance Testing - Hacker News API
 
-## GitHub Actions + SonarCloud
+## GitHub Actions
 
-[![K6 Performance Testing](https://github.com/ugioni/k6-performance-testing/actions/workflows/node.js.yml/badge.svg)](https://github.com/ugioni/k6-performance-testing/actions/workflows/node.js.yml)
+[![K6 Performance Testing](https://github.com/LucasGasparA/k6-performance-testing/actions/workflows/node.js.yml/badge.svg)](https://github.com/LucasGasparA/k6-performance-testing/actions/workflows/node.js.yml)
 
-</br>
+## API testada
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ugioni_playwright-e2e&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ugioni_playwright-e2e)
+[Hacker News API](https://github.com/HackerNews/API) (`https://hacker-news.firebaseio.com/v0`)
+
+Fluxo executado por cada VU:
+
+1. `GET /topstories.json` - lista das principais notícias
+2. `GET /item/{id}.json` - detalhes de uma notícia aleatória da lista
+3. `GET /user/{autor}.json` - perfil do autor da notícia
+
+## Cenário
+
+**Rampa (stages):** inicia com 7 VUs, máximo de 92 VUs, tempo total de 3,5 minutos.
+
+| Stage | Duração | VUs |
+| ----- | ------- | --- |
+| 1     | 30s     | 7   |
+| 2     | 1m      | 50  |
+| 3     | 1m      | 92  |
+| 4     | 1m      | 92  |
+
+**Thresholds:**
+
+- `http_req_duration: p(90)<6800` - 90% das respostas abaixo de 6800ms
+- `http_req_failed: rate<0.25` - menos de 25% das requisições com erro
+- Métricas customizadas (`Trend` e `Rate`) por endpoint
 
 ## Getting Started
 
